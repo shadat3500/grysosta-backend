@@ -9,6 +9,8 @@ const schema = z.object({
   API_PREFIX: z.string().default("/api/v1"),
   CORS_ORIGINS: z.string().default("http://localhost:3000"),
   SITE_URL: z.string().url().default("http://localhost:3000"),
+  /** Countries the book can ship to (ISO codes, comma-separated). Stripe asks the buyer for an address in these only. */
+  SHIPPING_COUNTRIES: z.string().default("US,CA,MX"),
   API_URL: z.string().url().default("http://localhost:4000"),
   TRUST_PROXY: z.coerce.number().default(1),
   MONGODB_URI: z.string().min(1),

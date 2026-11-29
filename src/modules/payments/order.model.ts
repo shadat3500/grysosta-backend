@@ -21,6 +21,22 @@ const orderSchema = new Schema(
     referrerId: { type: Types.ObjectId, ref: "Referrer", default: null, index: true },
     referrerCode: { type: String, default: "" },
     saleId: { type: Types.ObjectId, ref: "Sale", default: null },
+    /** Shipping address the buyer entered on the Stripe checkout page (set when the payment is confirmed). */
+    shipping: {
+      type: new Schema(
+        {
+          name: { type: String, default: "" },
+          line1: { type: String, default: "" },
+          line2: { type: String, default: "" },
+          city: { type: String, default: "" },
+          state: { type: String, default: "" },
+          postalCode: { type: String, default: "" },
+          country: { type: String, default: "" },
+        },
+        { _id: false },
+      ),
+      default: null,
+    },
     paidAt: { type: Date, default: null },
     refundedAt: { type: Date, default: null },
   },
