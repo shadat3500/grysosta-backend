@@ -15,6 +15,10 @@ export default defineConfig({
       ADMIN_PASSWORD: "grysosta2026",
       ADMIN_NAME: "Georgino Perez",
       BREVO_API_KEY: "",
+      // Tests capture emails in memory; never send through the real SMTP account from .env.
+      EMAIL_PROVIDER: "console",
+      SMTP_USERNAME: "",
+      SMTP_PASSWORD: "",
       TURNSTILE_SECRET: "",
       JOBS_ENABLED: "false",
       SITE_URL: "https://grysosta.com",
