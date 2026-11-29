@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 import type { z } from "zod";
 import { Order } from "./order.model";
-import { paymentGateway } from "./stripe.gateway";
+import { paymentGateway, shippingFromSession } from "./stripe.gateway";
 import { Member } from "../members/member.model";
 import { memberService } from "../members/member.service";
 import { prepaySchema, type SignupInput } from "../members/member.schema";
@@ -110,7 +110,7 @@ export const paymentService = {
     if (!Types.ObjectId.isValid(orderId)) return;
     const order = await Order.findOneAndUpdate(
       { _id: orderId, status: "pending" },
-      { status: "paid", paidAt: new Date(), stripeSessionId: String(session.id), stripePaymentIntentId: String(session.payment_intent ?? "") },
+      { status: "paid", paidAt: new Date(), stripeSessionId: String(session.id), stripePaymentIntentId: String(session.payment_intent ?? ""), shipping: shippingFromSession(session) },
       { returnDocument: "after" },
     ).lean();
     if (!order) return; // already processed
