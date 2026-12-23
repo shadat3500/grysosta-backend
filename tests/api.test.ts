@@ -230,13 +230,14 @@ describe("Sales import & commissions (SRS 14.5)", () => {
       const r = await signup({ firstName: `Ref${String.fromCharCode(65 + i)}`, lastName: "Test", email: `ref${i}@example.com`, joinReferral: true });
       codes.push(r.body.data.code);
     }
+    const dd = new Date(Date.now() - 2 * 86_400_000); const day = `${String(dd.getMonth() + 1).padStart(2, "0")}/${String(dd.getDate()).padStart(2, "0")}/${String(dd.getFullYear()).slice(2)}`;
     const rows = [["Sale Date", "Order ID", "Full Name", "Number of Items", "Coupon Code", "Order Value", "Discount Amount", "Order Total"]];
     let id = 9000;
-    codes.forEach((c) => rows.push(["11/02/26", String(id++), "Buyer", "1", c.toLowerCase(), "$59.99", "6.00", "53.99"]));
-    for (let i = 0; i < 5; i++) rows.push(["11/02/26", String(id++), "Buyer", "1", "GSTAVIP10", "59.99", "6.00", "53.99"]);
-    for (let i = 0; i < 3; i++) rows.push(["11/02/26", String(id++), "Buyer", "1", "", "59.99", "0", "59.99"]);
-    rows.push(["11/02/26", String(id++), "Buyer", "1", "GSTAUNKNOWN11", "59.99", "6.00", "53.99"]);
-    rows.push(["11/02/26", String(id++), "Buyer", "1", "FRIEND2026", "59.99", "6.00", "53.99"]);
+    codes.forEach((c) => rows.push([day, String(id++), "Buyer", "1", c.toLowerCase(), "$59.99", "6.00", "53.99"]));
+    for (let i = 0; i < 5; i++) rows.push([day, String(id++), "Buyer", "1", "GSTAVIP10", "59.99", "6.00", "53.99"]);
+    for (let i = 0; i < 3; i++) rows.push([day, String(id++), "Buyer", "1", "", "59.99", "0", "59.99"]);
+    rows.push([day, String(id++), "Buyer", "1", "GSTAUNKNOWN11", "59.99", "6.00", "53.99"]);
+    rows.push([day, String(id++), "Buyer", "1", "FRIEND2026", "59.99", "6.00", "53.99"]);
     csv = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
   });
 
